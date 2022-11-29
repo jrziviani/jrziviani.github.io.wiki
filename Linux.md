@@ -214,7 +214,7 @@ $ systemctl kexec
 
 # Initrd
 ## Extract
-* [Extract InitRD](#Extract Initrd)
+* [Extract InitRD](#Extract-Initrd)
 
 # Shell
 ## SSH
