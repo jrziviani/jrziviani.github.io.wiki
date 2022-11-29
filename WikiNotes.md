@@ -23,10 +23,6 @@
  * [jdk/tunning](https://github.com/jrziviani/jrziviani.github.io/wiki/JDK---Tuning) - Tuning
  * [[jdk/bookmarks|Bookmarks]] - Nice to remember
 
-## PowerPC
- * [[ppc/tuning|Tuning]] - Performance improvements
- * [[ppc/cross|Cross x86]] - Cross compiling and TCG
-
 ## QEMU/KVM/Virtualization
  * [[qemu/debug_guest|Debug Guest]]
  * [[qemu/pci|PCI]] - PCI passthrough/hotplug
