@@ -3,20 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## Linux
- * [[linux/tuning|Tuning]] - Performance improvements
- * [[linux/networking|Networking]] - Networking commands
- * [[linux/mutt|Mutt]] - Mutt hints
- * [[linux/development|Dev Environment]] - I always need it
- * [[linux/binutils|Binutils]] - Binutils commands
- * [[linux/tracing|Tracing]] - Debug and tracing
- * [[linux/initrd|Initramdisk]] - Tricks
- * [[linux/shell|Shell]] - Bash/ZSH/SSH tips and tricks
- * [[linux/packages|Packaging]] - RPM, DEB, etc..
- * [[linux/vim|[Neo]Vim]] - Init files and stuff
- * [[linux/debug|Debug]] - General debugging tips
- * [[linux/general|General]] - Anything else
-
 ## MariaDB/MySQL
  * [[mysql/mysql]] - Creating/Maintaining databases
 
