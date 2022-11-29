@@ -5,7 +5,7 @@ $ git clone https://github.com/savq/paq-nvim.git $HOME/.local/share/nvim/site/pa
 ```
 
 ## nvim.lua
- * [init.lua](init.lua)
+ * [init.lua](https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/init.lua)
  * ~/.config/nvim/nvim.lua
 ```Lua
 local set = vim.o                    -- set global options
