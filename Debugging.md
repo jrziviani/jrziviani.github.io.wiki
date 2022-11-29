@@ -1,0 +1,35 @@
+# OpenOCD config file
+```Shell
+$ cat config.cfg
+```
+```Shell
+# daemon config ################################################
+telnet_port 4444
+gdb_port 3333
+
+# interface config #############################################
+source [find interface/stlink-v2.cfg]
+
+# target config #################################################
+source [find target/stm32f1x.cfg]
+
+gdb_memory_map enable
+```
+
+# GDB
+* Terminal 1
+```Shellhell
+$ openocd -f config.cfg
+```
+* Terminal 2
+```Shell
+$ gdb <program>
+(gdb) target extended-remote localhost:3333
+(gdb) monitor reset halt
+      ^-- reset the board and wait for boot instructions
+(gdb) load
+      ^-- load the program into ram
+(gdb) # set breakpoints
+(gdb) continue
+```
+* `monitor reg`: show register states
