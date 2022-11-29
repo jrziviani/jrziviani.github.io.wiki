@@ -3,9 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## MariaDB/MySQL
- * [[mysql/mysql]] - Creating/Maintaining databases
-
 ## Mercurial
  * [[hg/bookmarks|Bookmarks]] - Creating and using bookmarks
  * [[hg/branches|Branches]] - Creating branches
