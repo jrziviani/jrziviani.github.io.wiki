@@ -48,7 +48,7 @@ $ docker ps -a
 $ docker rm <id or name>
 ```
 
-# Sharing local folders
+## Sharing local folders
 ```Shell
 $ sudo docker run -tip 80:80 -v /home/ziviani/ziviani/ziviani.net/:/var/www/html jrziviani/xenial_updated /bin/bash
 $ #                ^^^          |--------------------------------| |-----------|
