@@ -11,12 +11,6 @@
  * [[hg/branches|Branches]] - Creating branches
  * [[hg/general|General Tips]] - Tips and hints
 
-## Neuroscience
- * [[neuro/simulators]] - Neuron simulators
- * [[neuro/bookmarks]] - books, videos
- * [[neuro/formula]] - formulas
- * [[neuro/devices]] - BCI, EEG
-
 ## OpenJDK
  * [[jdk/general|General]] - Annotations
  * [[jdk/debug|Debug]] - Hotspot OpenJDK debugging tips
@@ -48,4 +42,3 @@
 
 ## /tmp
  * [[Temp|/tmp/things]] - Things that can be removed anytime
- * [[funny|Funny]] - Funny
