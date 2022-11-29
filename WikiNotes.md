@@ -3,15 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## C
- * [[c/inline_asm|Inline Assembly]] - Inline assembly hints
- * [[c/gcc|GCC Internals]] - GCC internals
- * [[c/iomap|IOMAP test]] - Simple testcase
- * [[c/forkpty|Forkpty test]] - Simple testcase
-
-## C++
- * [[cpp/enable_if|EnableIF]] - How to use it
-
 ## Docker
  * [[docker/docker|Docker]] - Creating/Maintaining containers
 
