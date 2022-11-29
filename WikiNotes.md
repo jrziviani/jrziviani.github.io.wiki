@@ -3,11 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## Git
- * [[git/rename|Change the author]] - Changing the author of a commit
- * [[git/pull|Fetch PRs]] - Fetching pull requests
- * [[git/log|Logs]] - Watching histories...
-
 ## Linux
  * [[linux/tuning|Tuning]] - Performance improvements
  * [[linux/networking|Networking]] - Networking commands
