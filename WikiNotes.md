@@ -60,7 +60,7 @@
  * [[jdk/testing|Testing]] - Testing OpenJDK
  * [[jdk/patches|Patches]] - Submitting a patch to OpenJDK
  * [[jdk/benchmark|Benchmark]] - Install and compare
- * [[jdk/tuning|Tuning]] - Tuning
+ * [jdk/tunning](https://github.com/jrziviani/jrziviani.github.io/wiki/JDK---Tuning) - Tuning
  * [[jdk/bookmarks|Bookmarks]] - Nice to remember
 
 ## PowerPC
