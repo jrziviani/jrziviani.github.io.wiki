@@ -60,14 +60,6 @@
  * [[qemu/roms|Roms]] - Debugging BIOS/OVMF
  * [[qemu/libvirt|Libvirt]] - Libvirt
 
-## Windows
- * [[windows/chocolatey|Chocolatey]] - Windows package manager
- * [[windows/wsl|WSL]] - Linux subsystem tricks
- * [[windows/powershell|PowerShell]] - Hints of powershell for a bash user
-
-## STM32
- * [[stm32/gdb|Debugging]] - Debugging
-
 ## /tmp
  * [[Temp|/tmp/things]] - Things that can be removed anytime
  * [[funny|Funny]] - Funny
