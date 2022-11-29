@@ -1,4 +1,5 @@
-# OpenOCD config file
+# Debugging
+## OpenOCD config file
 ```Shell
 $ cat config.cfg
 ```
@@ -16,7 +17,7 @@ source [find target/stm32f1x.cfg]
 gdb_memory_map enable
 ```
 
-# GDB
+## GDB
 * Terminal 1
 ```Shellhell
 $ openocd -f config.cfg
