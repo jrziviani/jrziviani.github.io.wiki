@@ -31,7 +31,7 @@ $ ant build
 
 # Patches
 ## Steps
-1. Open a new ticket in https://bugs.openjdk.java.net/projects/JDK/issues/JDK-8213225?filter=allopenissues
+* Open a new ticket in https://bugs.openjdk.java.net/projects/JDK/issues/JDK-8213225?filter=allopenissues
   * example: https://bugs.openjdk.java.net/browse/JDK-8235791
 
 ## Patches
@@ -300,8 +300,7 @@ misc.
 compiler debugging
   debug()       - to set things up for compiler debugging
   ndebug()      - undo debug
-```
-```Shell
+
 (gdb) call pns($sp, 0, $pc)
     "Executing pns"
     Native frames: (J=compiled Java code, A=aot compiled Java code, j=interpreted, Vv=VM code, C=native code)
@@ -371,8 +370,8 @@ $ java -XX:+PrintCompilation
 ```
 
 * No JIT can happens because:
-  * Code is '''TOO LARGE'''
-  * Code is '''NOT''' ''too'' '''HOT''' (''executed not too often'')
+  * Code is **TOO LARGE**
+  * Code is **NOT too HOT** (_executed not too often_)
 ```Shell
 $ java -XX:+PrintCompilation -XX:+UnlockDiagnosticVMOptions -XX:+PrintInlining
 75      1       java.lang.String::hashCode (55 bytes)
@@ -457,4 +456,371 @@ index 674748dd1aa..4e76c76c560 100644
 * https://wiki.openjdk.java.net/display/HotSpot/PrintAssembly
 * https://jcdav.is/2015/08/30/reading-assembly-from-hotspot/
 
+# Testing
+## JTREG
+```Shell
+$ JT_JAVA=/home/ziviani/openjdk/jdk_binaries/bin/java \
+  /home/ziviani/openjdk/jtreg/bin/jtreg -va -conc:1 \
+  -jdk:./build/jdk ./test/./hotspot/jtreg/compiler/jsr292/ContinuousCallSiteTargetChange.java
+$ make test TEST=jtreg:test/hotspot/jtreg:tier1 JTREG="JOBS=40"
+$ make test TEST=jtreg:test/hotspot/jtreg/serviceability/sa/TestInstanceKlassSizeForInterface.java
+```
+* https://hg.openjdk.java.net/jdk/jdk11/raw-file/tip/doc/testing.html
+* https://htmlpreview.github.io/?https://github.com/openjdk/jdk/blob/master/doc/hotspot-unit-tests.html
 
+## GTest
+* Required version: 1.8.0
+* [Github](https://github.com/google/googletest.git)
+```Shell
+$ git clone https://github.com/google/googletest.git
+$ cd googletest
+$ git checkout release-1.8.0
+$ cd ../jdk/build
+$ sh ../configure ... --with-gtest=/home/ziviani/googletest
+```
+
+## Microbenchmarks
+* https://web.archive.org/web/20181018130828/http://java-performance.info:80/jmh
+* https://www.oracle.com/technical-resources/articles/java/architect-benchmarking.html
+```Shell
+   $ hg clone http://hg.openjdk.java.net/code-tools/jmh/ openjdk-jmh
+   $ cd openjdk-jmh
+   $ mvn archetype:generate \
+       -DinteractiveMode=false \
+       -DarchetypeGroupId=org.openjdk.jmh \
+       -DarchetypeArtifactId=jmh-java-benchmark-archetype \
+       -DgroupId=com.mycompany \
+       -DartifactId=benchmarks \
+       -Dversion=1.0-SNAPSHOT
+   $ cd benchmarks/
+   $ mvn package
+     (...)
+   $ java  \
+       -jar target/microbenchmarks.jar 
+       (…)
+```
+* https://wiki.openjdk.java.net/display/HotSpot/MicroBenchmarks
+* https://nitschinger.at/Using-JMH-for-Java-Microbenchmarking/
+
+# Tracing
+## Perf Map Agent
+1. Get perf map agent for Java
+```Shell
+$ git clone https://github.com/jvm-profiling-tools/perf-map-agent.git
+$ cd perf-map-agent
+```
+2. include the following code in `src/c/perf-map-agent.c`:
+```C
+JNIEXPORT jint JNICALL Agent_OnLoad(JavaVM *vm, char *options, void *reserved)
+{
+    open_map_file();
+
+    jvmtiEnv *jvmti;
+    (*vm)->GetEnv(vm, (void **)&jvmti, JVMTI_VERSION_1);
+    enable_capabilities(jvmti);
+    set_callbacks(jvmti);
+    set_notification_mode(jvmti, JVMTI_ENABLE);
+
+    return 0;
+}
+```
+3. Configure the environment
+```Shell
+$ mkdir build
+$ cd build
+$ export JAVA_HOME=/home/ziviani/openjdk/jdk_binaries/jvm/openjdk-14-internal
+```
+4. Build
+```Shell
+$ cmake ..
+$ make -j4
+```
+5. pass to java command:
+```Shell
+$ perf record -a -g -F 49 -- $JPATH/java \
+  -agentpath:/home/ziviani/openjdk/perf-map-agent/build/out/libperfmap.so \
+  -XX:+PreserveFramePointer
+```
+
+## FlameGraph
+1. Download [FlameGraph](https://github.com/brendangregg/FlameGraph) and run `perf script`
+```Shell
+$ git clone https://github.com/brendangregg/FlameGraph
+$ perf script > out.stacks01
+```
+2. Run flamegraph, output will be a **SVG** file
+```Shell
+$ cat out.stacks01 \
+  | ../FlameGraph/stackcollapse-perf.pl \
+  | grep -v cpu_idle \
+  | ../FlameGraph/flamegraph.pl \
+  --color=java \
+  --hash > out.stacks01.svg
+```
+
+## OProfile
+1. Download and build the latest version:
+```Shell
+$ wget https://prdownloads.sourceforge.net/oprofile/oprofile-1.4.0.tar.gz
+$ tar xf oprofile-1.4.0.tar.gz
+$ cd oprofile-1.4.0
+$ ./configure --prefix=/home/ziviani/oprofile --with-java=/home/ziviani/openjdk/jdk/build/images/jdk
+$ make -j8 install
+```
+2. Run the java program to profile:
+```Shell
+$ cd ~/oprofile/bin
+$ sudo LD_LIBRARY_PATH=/home/ziviani/oprofile/lib/oprofile ./operf /home/ziviani/openjdk/jdk/build/images/jdk/bin/java -agentlib:jvmti_oprofile SimpleProgram
+```
+
+# Tuning
+* Oracle Tips: https://www.oracle.com/java/technologies/java-tuning.html
+
+# Utils
+## IGV
+Using Ideal Graph Visualizer
+1. Open a vncserver in the server:
+```Shell
+[server] $ vncserver -xstartup /usr/bin/xterm
+```
+2. Create a tunnel locally:
+```Shell
+[local] $ ssh -L 5901:localhost:5901 -l ziviani 9.40.192.157
+```
+
+3. Connect to the vnc:
+```Shell
+[local] $ vncviewer -SecurityTypes VncAuth -passwd /home/ziviani/.vnc/passwd localhost:1
+                                                   -------------------------
+                                                   copied from [server]~/.vnc/passwd
+```
+
+4. In the vnc client, go to IGV and start it:
+```Shell
+[vnc] $ cd ~/jdk_gold/src/utils/IdealGraphVisualizer
+[vnc] $ sh igv.sh
+```
+
+5. Run the desired application with the following options:
+```Shell
+$ ../openjdk/jdk_binaries/bin/java -Xcomp -XX:+UnlockDiagnosticVMOptions -XX:+DebugNonSafepoints -XX:CompileOnly=Simple.simple_comp -XX:PrintIdealGraphLevel=3 Simple
+```
+
+## Force C2
+* Need to tension JAVA code in order to force C2 to kick in:
+```Java
+import java.io.IOException;
+
+class Hello
+{
+    public static void main(String[] args) throws IOException
+    {
+        for (int i = 0; i < 1000000; ++i) {
+            if (Integer.reverseBytes(0x12345678) != 0x78563412) {
+                throw new RuntimeException();
+            }
+
+            if (Long.reverseBytes(0x123456789ABCDEF0L) != 0xF0DEBC9A78563412L) {
+                throw new RuntimeException();
+            }
+
+            if (Short.reverseBytes((short)0x1234) != (short)0x3412) {
+                throw new RuntimeException();
+            }
+
+            if (Character.reverseBytes((char)0xabcd) != (char)0xcdab) {
+                throw new RuntimeException();
+            }
+        }
+        System.out.println("ok");
+    }
+}
+```
+```Shell
+$ jdk_binaries/bin/javac hello.java
+$ jdk_binaries/bin/java -Xcomp -XX:CompileThreshold=1 -XX:-UseByteReverseInstruction Hello
+
+BRW_OPCODE    = (31u << OPCODE_SHIFT | 155u << 1) ==> '0x7c000136'
+                           26
+hex(0x7e2f0136 & ((31 << 26) | (155 << 1)))       ==> '0x7c000136'
+       +-> SIGILL
+```
+
+## Tunning
+* Inlining tunning
+  * `-XX:MaxInlineSize=35` __(largest inlineable method - bytecode)__
+  * `-XX:InlineSmallCode=#` __(largest inlineable COMPILED method)__
+  * `-XX:FreqInlineSize=#` __(largest frequently called method)__
+  * `-XX:MaxInlineLevel=9` __(how deep calls can inline)__
+  * `-XX:MaxRecursiveInlineLevel=#` __(recursive inline)__
+
+# Benchmarking
+## SPECjbb2015
+```Shell
+##
+## This is an example of what a run sh script might look like
+##
+
+date
+echo $CLASSPATH
+CLASSPATH=./jbb.jar:./check.jar:$CLASSPATH
+echo $CLASSPATH
+export CLASSPATH
+
+pkill java
+ulimit -n 100000
+ppc64_cpu --dscr=1
+
+## Memory
+echo 0 > /proc/sys/vm/nr_hugepages
+free && sync && echo 3 > /proc/sys/vm/drop_caches && free
+
+## OS scheduler
+echo 1000 > /proc/sys/kernel/sched_migration_cost_ns
+echo 150000000 > /proc/sys/kernel/sched_min_granularity_ns
+echo 1000000000 > /proc/sys/kernel/sched_wakeup_granularity_ns
+
+## CPU governor
+cpupower frequency-set -g performance -u 3.8Ghz -d 3.8Ghz
+
+JVM_ARGS=''
+
+/root/bin/bin/java -fullversion
+/root/bin/bin/java -Xms8g -Xmx8g -Xmn5g -XX:ParallelGCThreads=48 -XX:TargetSurvivorRatio=90 -XX:-UseBiasedLocking -XX:+PrintBytecodeHistogram spec.jbb.JBBmain -propfile SPECjbb.props
+date
+```
+
+## SPECjvm2008
+* need OpenJDK 8 **with -devel packages installed**
+* https://www.spec.org/jvm2008
+
+## Installing
+* Accept default values
+```Shell
+$ dnf install -y vim tmux tar java-1.8.0-openjdk.ppc64le java-1.8.0-openjdk-devel.ppc64le kernel-tools
+$ java -jar SPECjvm2008_1_01_setup.jar -i console
+```
+* If the system has more than one numa node, then it could be necessary to install numactl and run the tests like
+```Shell
+$ numactl --physcpubind=0-63 --membind=0-63 javac -jar ...
+```
+* Trial run
+```Shell
+$ cd /SPECjvm2008 # default installed here
+$ java -jar SPECjvm2008.jar -wt 5s -it 5s -bt 2 compress
+
+SPECjvm2008 Peak
+  Properties file:   none
+  Benchmarks:        compress
+
+  WARNING: Run will not be compliant.
+  Not a compliant sequence of benchmarks for publication.
+  Property specjvm.iteration.time must be at least 240 seconds for publication.
+
+  Kit signature and checksum is validated.
+  This can take several minutes.
+  Use argument '-ikv' to skip this.
+  ....................................passed.
+
+--- --- --- --- --- --- --- --- ---
+
+  Benchmark:   check
+  Run mode:    static run
+  Test type:   functional
+  Threads:     1
+  Iterations:  1
+  Run length:  1 operation
+
+Iteration 1 (1 operation) begins: Tue Jun 23 00:05:41 EDT 2020
+Iteration 1 (1 operation) ends:   Tue Jun 23 00:05:41 EDT 2020
+Iteration 1 (1 operation) result: PASSED
+
+Valid run!
+
+
+--- --- --- --- --- --- --- --- ---
+
+  Benchmark:   compress
+  Run mode:    timed run
+  Test type:   multi
+  Threads:     2
+  Warmup:      5s
+  Iterations:  1
+  Run length:  5s
+
+Warmup (5s) begins: Tue Jun 23 00:05:42 EDT 2020
+Warmup (5s) ends:   Tue Jun 23 00:05:48 EDT 2020
+Warmup (5s) result: 93.28 ops/m
+
+Iteration 1 (5s) begins: Tue Jun 23 00:05:48 EDT 2020
+Iteration 1 (5s) ends:   Tue Jun 23 00:05:55 EDT 2020
+Iteration 1 (5s) result: 98.90 ops/m
+
+Valid run!
+Score on compress: 98.90 ops/m
+
+Results are stored in: 
+/SPECjvm2008/results/SPECjvm2008.001/SPECjvm2008.001.raw
+Generating reports in:
+/SPECjvm2008/results/SPECjvm2008.001
+
+Noncompliant composite result: 98.9 ops/m
+```
+
+## Problem AES
+* Script:
+```Shell
+#!/bin/bash
+$ pushd /home/ziviani/SPECjvm2008
+$ /home/ziviani/openjdk/jdk_binaries/bin/java                                    \
+    -Djava.awt.headless=true -Xmx512m                                            \
+    --limit-modules=java.base,java.desktop,java.sql,java.naming,java.xml -server \
+    -Djava.io.tmpdir=/tmp/zvn/benchmarks/results                                 \
+    -jar /home/ziviani/SPECjvm2008/SPECjvm2008.jar                               \
+    -wt 45 -it 45 -bt 8 --base -ikv compress crypto.aes
+$ popd
+```
+* Run
+```Shell
+$ for i in {0..99}; do echo $i; ./doit.sh; done
+```
+
+## Script
+```Shell
+#!/bin/bash
+  
+pkill java 
+ulimit -n 100000
+ppc64_cpu --dscr=1
+
+## Memory
+echo 0 > /proc/sys/vm/nr_hugepages
+sync && echo 3 > /proc/sys/vm/drop_caches
+
+## OS scheduler
+echo 1000 > /proc/sys/kernel/sched_migration_cost_ns
+echo 150000000 > /proc/sys/kernel/sched_min_granularity_ns
+echo 1000000000 > /proc/sys/kernel/sched_wakeup_granularity_ns
+
+## CPU governor
+cpupower frequency-set -g performance -u 3.8Ghz -d 3.8Ghz > /dev/null 2>&1
+
+JVM_ARGS='-Xms8g -Xmx8g -Xmn5g -XX:ParallelGCThreads=48 -XX:+CMSScavengeBeforeRemark -XX:TargetSurvivorRatio=90 -XX:+UseParallelOldGC -XX:+AggressiveOpts'
+
+pushd /SPECjvm2008/ > /dev/null
+java $JVM_ARGS -XX:+UseBiasedLocking -jar SPECjvm2008.jar -ikv -wt 5s -i 10
+java $JVM_ARGS -XX:-UseBiasedLocking -jar SPECjvm2008.jar -ikv -wt 5s -i 10
+popd > /dev/null
+```
+
+# Bookmarks
+## lxvd2x|stxvd2x, lxvl|stxvl
+* https://gcc.gcc.gnu.narkive.com/cYDbz5LJ/lvx-versus-lxvd2x-on-power8
+* https://gcc.gnu.org/legacy-ml/gcc/2015-03/msg00140.html
+* https://gcc.gnu.org/legacy-ml/gcc/2015-03/msg00140.html
+
+## xxeval
+* https://www.mail-archive.com/gcc-patches@gcc.gnu.org/msg235540.html
+
+## New instructions
+* https://developer.amd.com/wordpress/media/2012/10/AddingNewInstructionsToHotspot1.pdf
