@@ -3,11 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## Mercurial
- * [[hg/bookmarks|Bookmarks]] - Creating and using bookmarks
- * [[hg/branches|Branches]] - Creating branches
- * [[hg/general|General Tips]] - Tips and hints
-
 ## OpenJDK
  * [[jdk/general|General]] - Annotations
  * [[jdk/debug|Debug]] - Hotspot OpenJDK debugging tips
