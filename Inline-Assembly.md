@@ -1,9 +1,7 @@
-<TableOfContents(3)>
+# Introduction
+**asm** keyword is a GNU extension, **ansi** and other **std** should use _**asm**_.
 
-= Introduction =
-'''asm''' keyword is a GNU extension, '''ansi''' and other '''std''' should use '''''asm'''''.
-
-<pre>
+```C
 asm asm-qualifiers (asm template
                     : output operands
                     : input operands
@@ -14,39 +12,39 @@ asm asm-qualifiers (asm template
                     : input operands
                     : clobbers
                     : goto label)}}}
-</pre>
+```
 
-= Qualifiers =
-* '''volatile''': disable compiler optimizations
-* '''inline''': take the smallest asm statement size possible
-** [[https://gcc.gnu.org/onlinedocs/gcc/Size-of-an-asm.html#Size-of-an-asm]] - Size of asm statement
-* '''goto''': inform the compiler that statement may perform a jump to one of the labels listed in _goto labels_.
+# Qualifiers
+* `volatile`: disable compiler optimizations
+* `inline`: take the smallest asm statement size possible
+  * https://gcc.gnu.org/onlinedocs/gcc/Size-of-an-asm.html#Size-of-an-asm - Size of asm statement
+* `goto`: inform the compiler that statement may perform a jump to one of the labels listed in _goto labels_.
 
-= Constraints =
-[[https://gcc.gnu.org/onlinedocs/gcc/Simple-Constraints.html#Simple-Constraints]]
-* '''m''': memory operand, with any kind of address that the machine supports in general
-* '''o''': memory operand, but only if the address is _offsettable_
-* '''V''': memory operand that is not _offsettable_, fits '''m''' but not '''o'''
-* '''<''': memory operand with autodecrement addressing
-* '''>''': memory operand with autoincrement addressing
-* '''r''': register operand that is in a general register
-* '''i''': immediate integer operand
-* '''n''': immediate integer operand with a known numeric value is allowed
-* '''g''': any register, memory or immediate integer is allowed
+# Constraints
+https://gcc.gnu.org/onlinedocs/gcc/Simple-Constraints.html#Simple-Constraints
+* `m`: memory operand, with any kind of address that the machine supports in general
+* `o`: memory operand, but only if the address is _offsettable_
+* `V`: memory operand that is not _offsettable_, fits `m` but not `o`
+* `<`: memory operand with autodecrement addressing
+* `>`: memory operand with autoincrement addressing
+* `r`: register operand that is in a general register
+* `i`: immediate integer operand
+* `n`: immediate integer operand with a known numeric value is allowed
+* `g`: any register, memory or immediate integer is allowed
 
-= Modifiers =
-[[https://gcc.gnu.org/onlinedocs/gcc/Simple-Constraints.html#Simple-Constraints]]
-* '''=''': operand is written to by the instruction
-* '''+''': operand is both read and written by the instruction
-* '''&''': _earlyclobber_ operand, written before the instruction is finished using input operands, therefore, this operand may not lie in a register that is ready by the instruction as part of the memory address.
-* '''%''': declares the instruction to be cummutative for the operand and the following operand, it means the compiler may interchange the two operands if that is the cheapest way to make all operands fit the constraints - read-only operands.
-* machine contraints: [[https://gcc.gnu.org/onlinedocs/gcc/Machine-Constraints.html#Machine-Constraints]]
+# Modifiers
+https://gcc.gnu.org/onlinedocs/gcc/Simple-Constraints.html#Simple-Constraints
+* `=`: operand is written to by the instruction
+* `+`: operand is both read and written by the instruction
+* `&`: _earlyclobber_ operand, written before the instruction is finished using input operands, therefore, this operand may not lie in a register that is ready by the instruction as part of the memory address.
+* `%`: declares the instruction to be cummutative for the operand and the following operand, it means the compiler may interchange the two operands if that is the cheapest way to make all operands fit the constraints - read-only operands.
+* machine contraints: https://gcc.gnu.org/onlinedocs/gcc/Machine-Constraints.html#Machine-Constraints
 
-= Clobbers =
+# Clobbers
 * Compiler knows that output registers will be written to, but input registers my be overwritten as a side effect. In order to inform the compiler about them, list in the clobber list.
-* '''cc''': indicates the assembler code modifies the flags register, `cc` serves to name this register
-* '''memory''': tells the compiler the assembly code performs memory reads/writes to items other than those listed in the input/output operands.
-<pre>
+* `cc`: indicates the assembler code modifies the flags register, `cc` serves to name this register
+* `memory`: tells the compiler the assembly code performs memory reads/writes to items other than those listed in the input/output operands.
+```C
 void dscal (size_t n, double *x, double alpha)
 {
     asm ("/* lots of asm here */"
@@ -57,10 +55,10 @@ void dscal (size_t n, double *x, double alpha)
            "vs32","vs33","vs34","vs35","vs36","vs37","vs38","vs39",
            "vs40","vs41","vs42","vs43","vs44","vs45","vs46","vs47");
 }
-</pre>
+```
 
-== Goto ==
-<pre>
+## Goto
+```C
 asm goto (
    "btl %1, %0\n\t"
    "jc %l2"
@@ -72,23 +70,23 @@ return 0;
 
 carry:
 return 1;
-</pre>
+```
 
-== Example (PowerPC) ==
-[[https://gcc.gnu.org/onlinedocs/gcc/Machine-Constraints.html#Machine-Constraints]]
+## Example (PowerPC)
+https://gcc.gnu.org/onlinedocs/gcc/Machine-Constraints.html#Machine-Constraints
 
-=== PowerPC constraints ===
-* '''r''': GPR, '''r0''' to '''r31'''
-* '''b''': GPR, '''r1''' to '''r31'''
-* '''f''': FPR, '''f0''' to '''f31'''
-* '''v''': Altivec (VR), '''v0''' to '''v31'''
-* '''wa''': VSX register (VSR), '''vs0''' to '''vs63''' (this is either a FPR or a VR)
-** '''FPR''' ('''vs0''' to '''vs31'''), VR ('''vs32''' to '''vs63''')
-* '''c''': counter register
-* '''l''': link register
-* '''x''': cr0
-* '''y''': any condition register '''cr0...cr7'''
-<pre>
+### PowerPC constraints
+* `r`: GPR, `r0` to `r31`
+* `b`: GPR, `r1` to `r31`
+* `f`: FPR, `f0` to `f31`
+* `v`: Altivec (VR), `v0` to `v31`
+* `wa`: VSX register (VSR), `vs0` to `vs63` (this is either a FPR or a VR)
+  * `FPR` (`vs0` to `vs31`), VR (`vs32` to `vs63`)
+* `c`: counter register
+* `l`: link register
+* `x`: cr0
+* `y`: any condition register `cr0...cr7`
+```C
 asm volatile("lxvl %x0, %1, %2\n\t"
              : "=&wa"(vrt)
              : "r"(px), "r"(rb));
@@ -96,13 +94,13 @@ asm volatile("lxvl %x0, %1, %2\n\t"
 asm volatile("stxvl %x0, %1, %2\n\t"
              :
              : "wa"(vrs), "r"(&ret), "r"(rb));
-</pre>
+```
 
-* '''%x0''': '''%x''' must be used when using '''wa''' _BUT NOT_ when using (VR) '''v''' operands
-* '''=&wa''': '''&''' is an earlyclobber see [[#Modifiers]], which requires an write operand, so '''=''' should not be relevant here.
+* `%x0`: `%x` must be used when using `wa` _BUT NOT_ when using (VR) `v` operands
+* `=&wa`: `&` is an earlyclobber see [Modifiers](#Modifiers), which requires an write operand, so `=` should not be relevant here.
 
-== Code ==
-<pre>
+## Code
+```C
 #include <stdio.h>
 #include <inttypes.h>
 #include <time.h>
@@ -247,4 +245,4 @@ store:
 
     return 0;
 }
-</pre>
+```
