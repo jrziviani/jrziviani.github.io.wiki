@@ -3,9 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## Docker
- * [[docker/docker|Docker]] - Creating/Maintaining containers
-
 ## GDB
  * [[gdb/gdb|GDB]] - Tips and tricks
 
