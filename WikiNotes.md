@@ -3,9 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## GDB
- * [[gdb/gdb|GDB]] - Tips and tricks
-
 ## Git
  * [[git/rename|Change the author]] - Changing the author of a commit
  * [[git/pull|Fetch PRs]] - Fetching pull requests
