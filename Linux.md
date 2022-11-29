@@ -637,7 +637,7 @@ $ ip tuntap del mode tap tap_0_13E2
 
 ## MBsync
 * MBSync replaces offlineimap.
-* [[attachment:.mbsyncrc]] - mbsyncrc config file
+* [https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/.mbsyncrc](mbsyncrc config file)
 
 ## SystemD services
 * Need the following files to check my e-mail automatically.
@@ -646,10 +646,10 @@ $ cd ~/.config/systemd/user
 $ ls
 default.target.wants  mbsync.service  mbsync.service.timer  mu.service  mu.service.timer
 ```
-* [[attachment:mbsync.service]]
-* [[attachment:mbsync.service.timer]]
-* [[attachment:mu.service]]
-* [[attachment:mu.service.timer]]
+* [https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/mbsync.service](mbsync.service)
+* [https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/mbsync.service.timer](mbsync.service.timer)
+* [https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/mu.service](mu.service)
+* [https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/mu.service.timer](mu.service.timer)
 
 * **mu** command can be found in `maildir-utils` package
 * **mbsync** command can be found in `isync` package
