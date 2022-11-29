@@ -632,8 +632,8 @@ $ ip tuntap del mode tap tap_0_13E2
 | !              | flagged          |
 
 ## Muttrc
-* [[attachment:muttrc]] - muttrc file
-* [[attachment:zivilight.mutt]] - mutt colorscheme I like
+* [muttrc](https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/muttrc)
+* [mutt colorscheme](https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/zivilight.mutt)
 
 ## muttboxes
 * Muttboxes file basically follow the scheme: ```mailboxes /home/user/.mutt/boxes/Inbox /home/user/.mutt/boxes/Sent ... ```
@@ -644,7 +644,7 @@ $ ip tuntap del mode tap tap_0_13E2
 
 ## MBsync
 * MBSync replaces offlineimap.
-* [https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/.mbsyncrc](mbsyncrc config file)
+* [mbsyncrc config file](https://raw.githubusercontent.com/jrziviani/jrziviani.github.io/main/attachments/.mbsyncrc)
 
 ## SystemD services
 * Need the following files to check my e-mail automatically.
