@@ -21,7 +21,7 @@ Voltage = R*T        [ion]out
 * Example:
   * Concentration of `K⁺` outside of a neuron is `10mM` and inside of the neuron is `150mM`, assume the temperature is `37°C`.
   * T is in Kelvin: 37 + 273 = 310K
-  * z is the valence of the ion: K⁺ is '+1' (Cl⁻ is '-1', Ca²⁺ is '+2').
+  * z is the valence of the ion: `K⁺` is `+1` (`Cl⁻` is `-1`, `Ca²⁺` is `+2`).
   * [ion]out is 10mM
   * [ion]in is 150mM
   * R is constant: 8.314 J/K*mol
