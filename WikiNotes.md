@@ -3,18 +3,6 @@
 ## Bookmarks
  * [[bookmarks/bookmarks|Bookmarks]] - Bookmarks
 
-## OpenJDK
- * [[jdk/general|General]] - Annotations
- * [[jdk/debug|Debug]] - Hotspot OpenJDK debugging tips
-  * [[jdk/gdb|GDB]] - Still debugging but GDB focused tips
- * [[jdk/tracing|Tracing]] - Using Perf and flamegraph
- * [[jdk/utils|Utils]] - Tips
- * [[jdk/testing|Testing]] - Testing OpenJDK
- * [[jdk/patches|Patches]] - Submitting a patch to OpenJDK
- * [[jdk/benchmark|Benchmark]] - Install and compare
- * [jdk/tunning](https://github.com/jrziviani/jrziviani.github.io/wiki/JDK---Tuning) - Tuning
- * [[jdk/bookmarks|Bookmarks]] - Nice to remember
-
 ## QEMU/KVM/Virtualization
  * [[qemu/debug_guest|Debug Guest]]
  * [[qemu/pci|PCI]] - PCI passthrough/hotplug
