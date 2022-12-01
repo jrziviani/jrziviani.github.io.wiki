@@ -1,3 +1,17 @@
+# Remote Powershell
+```Powershell
+# [host]
+PS> Enable-PSRemoting -Force
+PS> Set-Item wsman:\localhost\client\trustedhosts -Value <guest ip address>
+PS> Restart-Service WinRM
+
+# [guest]
+PS> Set-Item wsman:\localhost\client\trustedhosts -Value <host ip address>
+PS> Restart-Service WinRM
+PS> Enter-PSSession <host ip address>
+[host ip address]: PS C:\>
+```
+
 # Chocolatey
 ## Installing
 * https://chocolatey.org/install#individual
