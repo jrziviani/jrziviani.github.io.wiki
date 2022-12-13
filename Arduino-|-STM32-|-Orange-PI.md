@@ -7,6 +7,9 @@
 * Do not connect `VCC` if we're already providing power to the target board.
 ![TTLUSB](https://github.com/jrziviani/jrziviani.github.io/blob/main/attachments/ttlusb.png)
 
+## Orange Pi
+* Baud rate is `1500000`
+
 # Debugging
 ## OpenOCD config file
 ```Shell
