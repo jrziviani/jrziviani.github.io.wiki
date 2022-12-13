@@ -1,3 +1,8 @@
+# Serial
+## FTDI - TTL to USB
+* VCC is not necessary if we're already providing power to the target board.
+![FTDI](https://github.com/jrziviani/jrziviani.github.io/blob/main/attachments/ftdi.png)
+
 # Debugging
 ## OpenOCD config file
 ```Shell
