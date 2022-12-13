@@ -11,7 +11,7 @@
 * Baud rate is `1500000`
 * Serial pins:
 ![OrangePins](https://github.com/jrziviani/jrziviani.github.io/blob/main/attachments/Orange-pi-4-lts-img77.png)
-* **NOTE**: serial port must be cross-connect (`RX->TX`, `TX->RX`).
+* **NOTE**: serial port must be cross-connected (`RX->TX`, `TX->RX`).
 ```
 ftdi          orange pi
 ----+        +------
